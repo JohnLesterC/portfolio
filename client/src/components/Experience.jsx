@@ -1,5 +1,7 @@
 ﻿import { useState } from "react";
 import "./Experience.css";
+import seoSearchPerformance from "../assets/Australian-Client/seo-search-performance.png";
+import seoRankingPerformance from "../assets/Australian-Client/seo-ranking-performance.png";
 
 const experiences = [
   {
@@ -44,6 +46,26 @@ const experiences = [
       "Implemented SEO optimization strategies to improve organic search visibility and drive traffic",
       "Automated email booking workflows in Kajabi, reducing manual admin workload and improving client response times",
     ],
+    seoProof: {
+      eyebrow: "SEO performance",
+      summary: "Measured search visibility and organic-growth improvements for the client's hospitality and retail web presence.",
+      metrics: [
+        { value: "969", label: "Search clicks" },
+        { value: "24.8K", label: "Impressions" },
+        { value: "3.9%", label: "Average CTR" },
+        { value: "9.1", label: "Average position" },
+      ],
+      images: [
+        {
+          src: seoSearchPerformance,
+          alt: "Google Search Console performance showing clicks, impressions, CTR, and average position",
+        },
+        {
+          src: seoRankingPerformance,
+          alt: "Search traffic and keyword-ranking performance report",
+        },
+      ],
+    },
     tags: [
       "Kajabi",
       "Squarespace",
@@ -177,6 +199,36 @@ export default function Experience() {
                   </li>
                 ))}
               </ul>
+              {activeExp.seoProof && (
+                <div className="exp-seo-proof">
+                  <div className="exp-seo-heading">
+                    <p className="tile-eyebrow">{activeExp.seoProof.eyebrow}</p>
+                    <p>{activeExp.seoProof.summary}</p>
+                  </div>
+                  <div className="exp-seo-metrics">
+                    {activeExp.seoProof.metrics.map((metric) => (
+                      <div className="exp-seo-metric" key={metric.label}>
+                        <strong>{metric.value}</strong>
+                        <span>{metric.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="exp-seo-evidence">
+                    {activeExp.seoProof.images.map((image) => (
+                      <a
+                        key={image.src}
+                        href={image.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open larger view: ${image.alt}`}
+                      >
+                        <img src={image.src} alt={image.alt} loading="lazy" />
+                        <span>View evidence ↗</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
           <div className="exp-side-col">
