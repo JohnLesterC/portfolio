@@ -1339,6 +1339,158 @@ ol {
   }
 }
 
+/* ---------- Horizontal scrollers (case studies, clients) ---------- */
+.hscroll {
+  position: relative;
+}
+
+.hscroll-track {
+  display: flex;
+  gap: 20px;
+  margin: 0 -4px;
+  padding: 4px 4px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.hscroll-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hscroll-arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Case study cards */
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: min(360px, 84vw);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  scroll-snap-align: start;
+}
+
+.proj-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.proj-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s;
+}
+
+.proj-card-media:hover img {
+  transform: scale(1.04);
+}
+
+.no-media-chip {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.proj-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+}
+
+.proj-card-body h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+/* Client cards */
+.client-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 0 0 auto;
+  width: min(320px, 82vw);
+  padding: 22px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  scroll-snap-align: start;
+}
+
+.client-card-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.client-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.client-summary {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* Dialog media (case study detail) */
+.dialog-hero-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 20px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  cursor: zoom-in;
+}
+
+.dialog-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dialog-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .hscroll-arrows {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

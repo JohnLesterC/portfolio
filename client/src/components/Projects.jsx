@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import HScroll from "./HScroll";
 import vantageScreenshot from "../assets/Vantage/ScreenShot Tool -20260925173620.png";
 import vantageScreenshotTwo from "../assets/Vantage/ScreenShot Tool -20260925173650.png";
 import vantageScreenshotThree from "../assets/Vantage/ScreenShot Tool -20260925173701.png";
@@ -104,32 +105,6 @@ const projectFilters = [
   { value: "web", label: "Web platforms" },
 ];
 
-function ProjectMedia({ study, onOpen }) {
-  if (study.images?.length) {
-    return (
-      <div className={`gallery ${study.images.length === 1 ? "single" : ""}`}>
-        {study.images.slice(0, 3).map((image, index) => (
-          <button
-            type="button"
-            className="thumb"
-            key={image.src}
-            onClick={(event) => onOpen(study.images, index, event.currentTarget)}
-            aria-label={`View larger image: ${image.alt}`}
-          >
-            <img src={image.src} alt="" loading="lazy" decoding="async" />
-          </button>
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <div className="no-media" role="img" aria-label={study.mediaLabel}>
-      <span>{study.mediaLabel}</span>
-    </div>
-  );
-}
-
 export default function Projects() {
   const [viewer, setViewer] = useState(null);
   const [selectedStudy, setSelectedStudy] = useState(null);
@@ -194,6 +169,11 @@ export default function Projects() {
     setViewer({ images, index });
   };
 
+  const openStudy = (study, trigger) => {
+    detailTriggerRef.current = trigger;
+    setSelectedStudy(study);
+  };
+
   const visibleStudies = caseStudies.filter((study) => activeFilter === "all" || study.category === activeFilter);
 
   return (
@@ -209,7 +189,7 @@ export default function Projects() {
               Real work. Thoughtful systems. <em>Better</em> flow.
             </h2>
             <p className="lede">
-              Case studies across operations, finance, inventory, workflow automation, and web platforms.
+              Scroll through case studies across operations, finance, inventory, automation, and web platforms.
             </p>
           </div>
         </div>
@@ -234,60 +214,35 @@ export default function Projects() {
           protect confidential details.
         </p>
 
-        <div className="cases">
+        <HScroll label="Case studies">
           {visibleStudies.map((study) => (
-            <article className="case" key={study.number}>
-              <div>
-                <ProjectMedia study={study} onOpen={openViewer} />
-              </div>
-              <div>
+            <article className="proj-card" data-card key={study.number} role="listitem">
+              <button
+                type="button"
+                className="proj-card-media"
+                onClick={(event) => openStudy(study, event.currentTarget)}
+                aria-label={`Read case study: ${study.name}`}
+              >
+                {study.images?.length ? (
+                  <img src={study.images[0].src} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span className="no-media-chip">{study.nda ? "NDA · No media" : "No media"}</span>
+                )}
+              </button>
+              <div className="proj-card-body">
                 <span className="case-no">Case {study.number}</span>
-                <h3 className="case-title" style={{ marginTop: 10 }}>{study.name}</h3>
+                <h3>{study.name}</h3>
                 <p className="case-label">{study.label}</p>
-                {study.nda && <span className="case-nda">NDA · Client details withheld</span>}
-
-                <dl className="case-dl">
-                  <div>
-                    <dt>Problem</dt>
-                    <dd>{study.problem}</dd>
-                  </div>
-                  <div>
-                    <dt>What I built</dt>
-                    <dd>{study.built}</dd>
-                  </div>
-                  <div>
-                    <dt>Tools</dt>
-                    <dd className="tags">
-                      {study.tools.map((tool) => <span key={tool}>{tool}</span>)}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Result</dt>
-                    <dd>{study.result}</dd>
-                  </div>
-                </dl>
-
-                <div className="case-actions">
-                  <button
-                    className="text-link"
-                    type="button"
-                    onClick={(event) => {
-                      detailTriggerRef.current = event.currentTarget;
-                      setSelectedStudy(study);
-                    }}
-                  >
-                    Read case study <span aria-hidden="true">↗</span>
-                  </button>
-                  {study.link && (
-                    <a className="text-link" href={study.link} target="_blank" rel="noopener noreferrer">
-                      Open live demo <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
+                <div className="tags">
+                  {study.tools.slice(0, 3).map((tool) => <span key={tool}>{tool}</span>)}
                 </div>
+                <button type="button" className="text-link" onClick={(event) => openStudy(study, event.currentTarget)}>
+                  Read case study <span aria-hidden="true">↗</span>
+                </button>
               </div>
             </article>
           ))}
-        </div>
+        </HScroll>
       </div>
 
       {selectedStudy && (
@@ -310,6 +265,38 @@ export default function Projects() {
             </div>
             <h2 id="case-study-dialog-title">{selectedStudy.name}</h2>
             {selectedStudy.nda && <span className="case-nda">NDA · Client details withheld</span>}
+
+            {selectedStudy.images?.length ? (
+              <button
+                type="button"
+                className="dialog-hero-img"
+                onClick={(event) => openViewer(selectedStudy.images, 0, event.currentTarget)}
+                aria-label={`Open larger view: ${selectedStudy.images[0].alt}`}
+              >
+                <img src={selectedStudy.images[0].src} alt={selectedStudy.images[0].alt} loading="lazy" />
+              </button>
+            ) : (
+              <div className="no-media" role="img" aria-label={selectedStudy.mediaLabel} style={{ marginTop: 20 }}>
+                <span>{selectedStudy.mediaLabel}</span>
+              </div>
+            )}
+
+            {selectedStudy.images?.length > 1 && (
+              <div className="dialog-thumbs">
+                {selectedStudy.images.slice(1).map((image, index) => (
+                  <button
+                    key={image.src}
+                    type="button"
+                    className="thumb"
+                    onClick={(event) => openViewer(selectedStudy.images, index + 1, event.currentTarget)}
+                    aria-label={`Open larger view: ${image.alt}`}
+                  >
+                    <img src={image.src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )}
+
             <dl className="case-dl">
               <div><dt>Problem</dt><dd>{selectedStudy.problem}</dd></div>
               <div><dt>Solution</dt><dd>{selectedStudy.built}</dd></div>
