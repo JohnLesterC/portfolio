@@ -4,6 +4,20 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+  <!-- Apply the saved theme before first paint to avoid a dark flash for light-mode visitors -->
+  <script>
+    try {
+      document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+
+  <!-- Fonts: preconnect, then load the two families the site uses (Inter, JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags & SEO -->
@@ -109,6 +123,14 @@
 
 <body>
   <div id="root"></div>
+  <noscript>
+    <main style="max-width:640px;margin:4rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+      <h1>John Lester Camit</h1>
+      <p>AI-assisted full-stack developer and automation specialist. I build custom business systems, web apps, and workflow automations for small businesses.</p>
+      <p>Email: <a href="mailto:johnlestercamit@gmail.com">johnlestercamit@gmail.com</a></p>
+      <p><a href="https://calendly.com/johnlestercamit/let-s-meet">Book an intro call</a> · <a href="./john-lester-camit-resume.html">View resume</a> · <a href="https://github.com/JohnLesterC">GitHub</a> · <a href="https://www.linkedin.com/in/john-lester-camit">LinkedIn</a></p>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 
