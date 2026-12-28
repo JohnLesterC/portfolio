@@ -19,7 +19,8 @@ export default function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = await response.json();
+      // Error pages from the host (e.g. a sleeping backend) may not be JSON.
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Could not send your message.");
       form.reset();
       setStatus({ type: "success", message: "Thanks — your message is on its way. I’ll be in touch soon." });
@@ -74,6 +75,11 @@ export default function Contact() {
           <div className="form-group">
             <label htmlFor="contact-message">A little about your project</label>
             <textarea id="contact-message" name="message" required maxLength="2000" rows="5" placeholder="What would you like to make easier?" />
+          </div>
+          {/* Honeypot: hidden from people and screen readers; bots tend to fill it in. */}
+          <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+            <label htmlFor="contact-website">Leave this field empty</label>
+            <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
           <button className="button button-primary contact-submit" type="submit" disabled={status?.type === "sending"}>
             {status?.type === "sending" ? "Sending…" : "Send project enquiry"} <span aria-hidden="true">↗</span>

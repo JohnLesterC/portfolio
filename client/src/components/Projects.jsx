@@ -145,8 +145,11 @@ export default function Projects() {
   const detailCloseRef = useRef(null);
   const detailTriggerRef = useRef(null);
 
+  // Depend on open/closed only: the viewer object changes on every Next/Previous,
+  // and that would otherwise pull focus back to the close button each time.
+  const isViewerOpen = viewer !== null;
   useEffect(() => {
-    if (!viewer) {
+    if (!isViewerOpen) {
       lastTriggerRef.current?.focus();
       return undefined;
     }
@@ -174,7 +177,7 @@ export default function Projects() {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [viewer]);
+  }, [isViewerOpen]);
 
   useEffect(() => {
     if (!selectedStudy) {

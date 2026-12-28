@@ -23,7 +23,7 @@ Personal portfolio for an AI-assisted full-stack developer and systems & automat
 - GitHub Pages for frontend hosting
 - Optional Express 5, MongoDB/Mongoose, and Resend backend in `server/`
 
-The portfolio contact action uses `mailto:` and does not require the backend. The Express server is retained as an optional API project.
+The contact form posts to the Express API set by `VITE_API_URL` in `client/.env.production`. The form only sends messages while that API is running. The email address and Calendly links work without the backend.
 
 ## Run Locally
 
@@ -46,9 +46,14 @@ Run lint checks from `client/` with `npm run lint`.
 
 ## Optional Backend
 
-The Express API is not required to run or deploy the portfolio. To run it independently, install its dependencies in `server/`, configure `server/.env`, then start it with `node index.js`.
+The static site builds and deploys without the API, but the contact form needs it. To run it locally, install dependencies in `server/`, configure `server/.env` (see `server/.env.example`), then start it with `node index.js`. With `VITE_API_URL` unset, the Vite dev server proxies `/api` to `localhost:5000`.
 
-`RESEND_API_KEY` is required for the contact endpoint to send email. `CLIENT_URL` should be the exact frontend origin when making cross-origin requests. `MONGO_URI` is optional; without it, messages are not persisted. Never commit `.env` files or secret values.
+- `RESEND_API_KEY` is required for the contact endpoint to send email.
+- `CLIENT_URL` is a comma-separated list of exact frontend origins allowed to call the API, with no trailing slash. The default is `https://johnlesterc.github.io,http://localhost:5173`.
+- `MONGO_URI` is optional. Without it, messages are emailed but not saved.
+- The endpoint rejects submissions that fill the hidden `website` honeypot field, and it limits each IP to 5 submissions per 15 minutes.
+
+Never commit `.env` files or secret values.
 
 ## Repository Details
 

@@ -5,7 +5,27 @@ require("dotenv").config();
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+// Behind Render's proxy, trust the first hop so req.ip is the real client (used for rate limiting).
+app.set("trust proxy", 1);
+
+// CLIENT_URL can be a comma-separated list of exact origins, e.g.
+// "https://johnlesterc.github.io,http://localhost:5173"
+const allowedOrigins = (
+  process.env.CLIENT_URL || "https://johnlesterc.github.io,http://localhost:5173"
+)
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no Origin header (e.g. curl, health checks).
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(null, false);
+    },
+  }),
+);
 app.use(express.json());
 
 // Routes
