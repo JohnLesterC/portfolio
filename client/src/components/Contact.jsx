@@ -23,7 +23,7 @@ export default function Contact() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Could not send your message.");
       form.reset();
-      setStatus({ type: "success", message: "Thanks — your message is on its way. I’ll be in touch soon." });
+      setStatus({ type: "success", message: "Thanks — your message is on its way. I'll be in touch soon." });
     } catch (error) {
       setStatus({
         type: "error",
@@ -36,28 +36,36 @@ export default function Contact() {
   };
 
   return (
-    <section className="section" id="contact" aria-labelledby="contact-title">
+    <section className="section contact-section" id="contact" aria-labelledby="contact-title">
       <div className="wrap contact-grid">
-        <div className="contact-intro">
-          <div className="sec-index" style={{ paddingTop: 0, marginBottom: 20 }}>
-            <b>06</b>
-            Contact
+        <div>
+          <div className="sec-head">
+            <p className="eyebrow">06 · Contact</p>
+            <h2 id="contact-title">
+              Have a workflow worth <em>improving?</em>
+            </h2>
+            <p className="lede">
+              Tell me where the friction is. I'll help you find a practical way to make the work simpler, wherever
+              your team is based.
+            </p>
           </div>
-          <h2 id="contact-title" className="display">
-            Have a workflow worth <em>improving?</em>
-          </h2>
-          <p className="lede" style={{ marginTop: 24 }}>
-            Tell me where the friction is. I’ll help you find a practical way to make the work simpler, wherever
-            your team is based.
+
+          <div className="contact-cta-row">
+            <a className="btn btn-on-navy" href="mailto:johnlestercamit@gmail.com">
+              johnlestercamit@gmail.com <span aria-hidden="true">✎</span>
+            </a>
+            <a className="btn btn-outline-navy" href={CALENDLY} target="_blank" rel="noopener noreferrer">
+              Book a call <span aria-hidden="true">✎</span>
+            </a>
+          </div>
+
+          <p className="contact-meta">
+            Calamba City, Laguna, Philippines · Remote worldwide · Aligned with AU/UK business hours
           </p>
-          <a className="big-mail" href="mailto:johnlestercamit@gmail.com">johnlestercamit@gmail.com</a>
-          <p style={{ color: "var(--ink-3)", fontSize: 15 }}>
-            Calamba City, Laguna, Philippines · Remote worldwide · aligned with AU/UK business hours
-          </p>
+
           <div className="socials">
             <a href="https://github.com/JohnLesterC" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/john-lester-camit" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Book a call ↗</a>
           </div>
         </div>
 
@@ -96,7 +104,7 @@ export default function Contact() {
             <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <button className="btn btn-primary form-submit" type="submit" disabled={status?.type === "sending"}>
+          <button className="btn btn-on-navy form-submit" type="submit" disabled={status?.type === "sending"}>
             {status?.type === "sending" ? "Sending…" : "Send project enquiry"} <span aria-hidden="true">↗</span>
           </button>
 
@@ -105,10 +113,6 @@ export default function Contact() {
               {status.message}
             </p>
           )}
-
-          <a className="text-link" href={CALENDLY} target="_blank" rel="noopener noreferrer" style={{ justifySelf: "start" }}>
-            Prefer a quick call? Book an intro ↗
-          </a>
         </form>
       </div>
     </section>

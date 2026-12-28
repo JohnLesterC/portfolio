@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
@@ -11,19 +10,10 @@ import Footer from "./components/Footer";
 import "./styles/site.css";
 
 function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
-
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <Navbar />
       <main id="main-content">
         <Hero />
         <Services />

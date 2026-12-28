@@ -1,46 +1,23 @@
 ﻿import { useEffect, useRef, useState } from "react";
-import HScroll from "./HScroll";
 import seoSearchPerformance from "../assets/Australian-Client/seo-search-performance.png";
 import seoRankingPerformance from "../assets/Australian-Client/seo-ranking-performance.png";
 
 const experiences = [
   {
     id: "us-child-center",
-    company: "Confidential US Child Center",
-    role: "Full-Time IT Developer",
     period: "Oct 2026 – Present",
-    codeFilename: "child-center-ops.ts",
-    codeSnippet: `const currentRole = {
-  employer:  "Confidential US Child Center",
-  role:      "Full-Time IT Developer",
-  period:    "Oct 2026 – Present",
-  focus:     ["IT Development", "Operations Automation"],
-}`,
-    highlights: [
-      "Developing automation to support the child center's day-to-day operations",
-    ],
-    tags: ["IT Development", "Operations Automation", "Child Care"],
+    label: "Confidential US Child Center",
+    role: "Full-Time IT Developer",
+    summary: "Developing automation to support the child center's day-to-day operations.",
+    tags: ["IT development", "Operations automation", "Child care"],
   },
   {
     id: "australian-client",
-    company: "Australian Hospitality/Food Retail Client",
+    period: "Jul 2026 – Present",
+    label: "Australian hospitality / food retail client",
     role: "Freelance Web Developer & VA",
-    period: "July 2026 – Present",
-    codeFilename: "freelance-va.ts",
-    codeSnippet: `const clientEngagement = {
-  client:    "Australian Hospitality/Food Retail Client",
-  role:      "Freelance Web Developer & VA",
-  period:    "July 2026 – Present",
-  platforms: ["Kajabi", "Squarespace"],
-  apps:      ["Stock Inventory Web App"],
-  focus:     ["SEO Strategies", "Booking Workflows", "Multi-Location Ops"],
-}`,
-    highlights: [
-      "Built and maintained multi-location business websites on Kajabi and Squarespace, ensuring consistent branding and functionality across sites",
-      "Developed a web app for stock inventory management, streamlining operations across multiple locations",
-      "Implemented SEO optimization strategies to improve organic search visibility and drive traffic",
-      "Automated email booking workflows in Kajabi, reducing manual admin workload and improving client response times",
-    ],
+    summary: "Built and maintained multi-location business websites on Kajabi and Squarespace, keeping branding and functionality consistent. Also shipped a stock-inventory web app and automated email booking workflows.",
+    tags: ["Kajabi", "Squarespace", "Web app development", "SEO"],
     seoProof: {
       eyebrow: "SEO performance",
       summary: "Measured search visibility and organic-growth improvements for the client's hospitality and retail web presence.",
@@ -61,92 +38,39 @@ const experiences = [
         },
       ],
     },
-    tags: [
-      "Kajabi",
-      "Squarespace",
-      "Web App Dev",
-      "Stock Inventory",
-      "SEO Optimization",
-      "Email Automation",
-      "Workflow Automation",
-      "Remote Collaboration",
-    ],
   },
   {
     id: "ubma",
-    company: "UBMA.org (UK-Based Client)",
+    period: "Jun 2026 – Present",
+    label: "UBMA.org · UK-based client",
     role: "Virtual Assistant & Web Specialist",
-    period: "June 2026 – Present",
-    codeFilename: "ubma-va.ts",
-    codeSnippet: `const ubmaEngagement = {
-  client:       "UBMA.org (UK-Based Client)",
-  role:         "Virtual Assistant",
-  period:       "June 2026 – Present",
-  website:      "ubma.org",
-  focus:        ["Web Management", "Social Media", "Remote Admin Support"],
-  deliverables: ["Content Accuracy", "Social Media Growth", "Online Presence"],
-}`,
-    highlights: [
-      "Managed and updated the client's website (ubma.org), ensuring content accuracy and functionality",
-      "Handled social media accounts — planning, scheduling, and publishing content to grow engagement",
-      "Provided general administrative support and remote coordination for the client's online presence",
-    ],
-    tags: [
-      "ubma.org",
-      "Website Updates",
-      "Social Media",
-      "Content Planning",
-      "Administrative Support",
-      "Remote Coordination",
-    ],
+    summary: "Managed and updated the website, maintaining accurate content and reliable functionality, plus social media planning and scheduling.",
+    tags: ["Website updates", "Social media", "Remote admin"],
   },
   {
     id: "fildev",
-    company: "Fildev Cloud Business and Software",
-    role: "Software Engineering Intern",
     period: "Dec 2025 – Apr 2026",
-    codeFilename: "fildev-internship.ts",
-    codeSnippet: `const fildevInternship = {
-  company:   "Fildev Cloud Business and Software",
-  role:      "Software Engineering Intern",
-  period:    "Dec 2025 – Apr 2026",
-  stack:     ["MERN Stack", "React", "Node.js", "Express", "MongoDB"],
-  platforms: ["Wix Studio", "WordPress"],
-  focus:     ["QA Testing", "Architecture Decisions", "Tech Consulting", "SEO Backlinks"],
-}`,
-    highlights: [
-      "Performed QA testing across multiple features — writing test cases, identifying bugs, and validating fixes prior to release",
-      "Built full-stack features using the MERN stack and contributed to architecture decisions for a multi-module web platform",
-      "Authored system architecture documents, technical diagrams, and internal documentation as an in-house Technical Consultant",
-      "Resolved UI inconsistencies in Wix Studio; built SEO backlink structures and maintained WordPress sites",
-    ],
-    tags: [
-      "MERN Stack",
-      "QA Testing",
-      "System Architecture",
-      "Technical Consulting",
-      "Wix Studio",
-      "WordPress",
-      "SEO Backlinks",
-      "Bug Validation",
-    ],
+    label: "Fildev Cloud Business and Software",
+    role: "Software Engineering Intern",
+    summary: "Performed QA testing across product features, writing test cases, identifying bugs, and validating fixes. Built full-stack features with the MERN stack.",
+    tags: ["MERN stack", "QA testing", "System architecture"],
   },
 ];
 
 export default function Experience() {
-  const [selected, setSelected] = useState(null);
+  const [seoOpen, setSeoOpen] = useState(null);
   const closeRef = useRef(null);
   const triggerRef = useRef(null);
 
   useEffect(() => {
-    if (!selected) {
+    if (!seoOpen) {
       triggerRef.current?.focus();
       return undefined;
     }
 
     closeRef.current?.focus();
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") setSeoOpen(null);
     };
 
     document.body.style.overflow = "hidden";
@@ -155,109 +79,81 @@ export default function Experience() {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selected]);
-
-  const openDetail = (exp, trigger) => {
-    triggerRef.current = trigger;
-    setSelected(exp);
-  };
+  }, [seoOpen]);
 
   return (
     <section className="section" id="experience" aria-labelledby="experience-title">
       <div className="wrap">
         <div className="sec-head">
-          <div className="sec-index">
-            <b>05</b>
-            Clients
-          </div>
-          <div>
-            <h2 id="experience-title">
-              Who I've <em>worked</em> with.
-            </h2>
-            <p className="lede">Scroll through the teams and clients I've built for, remote-first.</p>
-          </div>
+          <p className="eyebrow">05 · Experience</p>
+          <h2 id="experience-title">
+            People and teams <em>I've worked with.</em>
+          </h2>
+          <p className="lede">Remote-first experience across software, hospitality, child care, and web platforms.</p>
         </div>
 
-        <HScroll label="Client experience">
+        <div className="exp-list">
           {experiences.map((exp) => (
-            <article className="client-card" data-card key={exp.id} role="listitem">
-              <div className="client-card-top">
-                <span className="exp-period">{exp.period}</span>
+            <article className="exp-row" key={exp.id}>
+              <p className="exp-period">{exp.period}</p>
+              <div>
+                <p className="case-label">{exp.label}</p>
+                <h3 className="exp-company">{exp.role}</h3>
+                <p className="exp-summary">{exp.summary}</p>
+                <div className="tags">
+                  {exp.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
+                {exp.seoProof && (
+                  <p style={{ marginTop: 12 }}>
+                    <button
+                      type="button"
+                      className="text-link"
+                      onClick={(event) => {
+                        triggerRef.current = event.currentTarget;
+                        setSeoOpen(exp.seoProof);
+                      }}
+                    >
+                      View SEO performance <span aria-hidden="true">↗</span>
+                    </button>
+                  </p>
+                )}
               </div>
-              <h3>{exp.company}</h3>
-              <p className="case-label">{exp.role}</p>
-              <p className="client-summary">{exp.highlights[0]}</p>
-              <div className="tags">
-                {exp.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}
-              </div>
-              <button type="button" className="text-link" onClick={(event) => openDetail(exp, event.currentTarget)}>
-                View details <span aria-hidden="true">↗</span>
-              </button>
             </article>
           ))}
-        </HScroll>
+        </div>
       </div>
 
-      {selected && (
-        <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}>
-          <section className="dialog" role="dialog" aria-modal="true" aria-labelledby="exp-dialog-title">
+      {seoOpen && (
+        <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && setSeoOpen(null)}>
+          <section className="dialog" role="dialog" aria-modal="true" aria-labelledby="seo-dialog-title">
             <div className="dialog-top">
-              <span className="case-label" style={{ marginTop: 0 }}>{selected.period}</span>
+              <span className="eyebrow" style={{ margin: 0 }}>{seoOpen.eyebrow}</span>
               <button
                 ref={closeRef}
                 type="button"
                 className="icon-btn"
-                onClick={() => setSelected(null)}
-                aria-label="Close client details"
+                onClick={() => setSeoOpen(null)}
+                aria-label="Close SEO performance details"
               >
-                <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>×</span>
+                <span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1 }}>×</span>
               </button>
             </div>
-            <h2 id="exp-dialog-title">{selected.company}</h2>
-            <p className="exp-role">{selected.role}</p>
-
-            <div className="spec">
-              <div className="spec-bar">{selected.codeFilename}</div>
-              <pre>
-                <code>{selected.codeSnippet}</code>
-              </pre>
-            </div>
-
-            <ul className="exp-highlights">
-              {selected.highlights.map((highlight) => (
-                <li key={highlight}>
-                  <span className="arrow" aria-hidden="true">→</span>
-                  <span>{highlight}</span>
-                </li>
+            <h2 id="seo-dialog-title">SEO performance</h2>
+            <p className="lede" style={{ marginTop: 8 }}>{seoOpen.summary}</p>
+            <div className="svc-grid" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", marginTop: 20, gap: 12 }}>
+              {seoOpen.metrics.map((metric) => (
+                <div className="svc-card" key={metric.label} style={{ padding: 16, textAlign: "center" }}>
+                  <strong style={{ display: "block", fontSize: 26, fontWeight: 800 }}>{metric.value}</strong>
+                  <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}>{metric.label}</span>
+                </div>
               ))}
-            </ul>
-
-            {selected.seoProof && (
-              <div className="seo">
-                <p className="sub-head">{selected.seoProof.eyebrow}</p>
-                <p className="lede" style={{ fontSize: 16 }}>{selected.seoProof.summary}</p>
-                <div className="seo-metrics">
-                  {selected.seoProof.metrics.map((metric) => (
-                    <div className="seo-metric" key={metric.label}>
-                      <strong>{metric.value}</strong>
-                      <span>{metric.label}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="seo-evidence">
-                  {selected.seoProof.images.map((image) => (
-                    <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open larger view: ${image.alt}`}>
-                      <img src={image.src} alt={image.alt} loading="lazy" />
-                      <span>View evidence ↗</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <p className="sub-head" style={{ marginTop: 32 }}>Focus areas</p>
-            <div className="tags">
-              {selected.tags.map((tag) => <span key={tag}>{tag}</span>)}
+            </div>
+            <div className="dialog-thumbs" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", marginTop: 20 }}>
+              {seoOpen.images.map((image) => (
+                <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open larger view: ${image.alt}`}>
+                  <img src={image.src} alt={image.alt} loading="lazy" style={{ width: "100%", borderRadius: 10 }} />
+                </a>
+              ))}
             </div>
           </section>
         </div>

@@ -1,15 +1,15 @@
 const offers = [
   {
     title: "Inventory & operations systems",
-    copy: "Stock counts, audits and dashboards that replace spreadsheets.",
+    copy: "Stock counts, audits, and dashboards that replace spreadsheets.",
   },
   {
     title: "Booking & email automations",
-    copy: "Bookings, follow-ups and CRM records that stay in sync on their own.",
+    copy: "Bookings, follow-ups, and CRM records that stay in sync.",
   },
   {
-    title: "Business websites & SEO",
-    copy: "Fast, well-structured sites on the platform your team already uses.",
+    title: "Business websites & CMS",
+    copy: "Fast, well-structured sites on platforms your team already uses.",
   },
 ];
 
@@ -26,27 +26,29 @@ export default function Hero() {
               Available for new projects &amp; contracts
             </p>
             <h1>
-              Systems that take the <em>busywork</em> off your team.
+              Useful systems. <span className="accent-line">Less busywork.</span>
             </h1>
             <p className="lede">
-              I'm John Lester, an AI-assisted full-stack developer. I build web apps,
-              inventory and finance tools, and workflow automations for growing
-              businesses in Australia, the UK and worldwide.
+              I'm John Lester, an AI-assisted full-stack developer. I help growing teams turn repetitive work into
+              practical web apps, inventory and finance tools, and connected automations.
             </p>
             <div className="hero-cta">
               <a href="#projects" className="btn btn-primary">
-                See the case studies <span aria-hidden="true">↓</span>
+                Explore selected work <span aria-hidden="true">↓</span>
               </a>
               <a href="#contact" className="btn">
-                Get in touch <span aria-hidden="true">↗</span>
+                Tell me about your project <span aria-hidden="true">✎</span>
               </a>
             </div>
+            <p className="hero-meta">
+              Based in Calamba City, Philippines · Remote worldwide · AU / UK business hours
+            </p>
           </div>
 
           <aside className="ledger" aria-label="What I build">
             <div className="ledger-head">
               <span>What I build</span>
-              <span>Remote · AU / UK hours</span>
+              <span>Remote · Worldwide</span>
             </div>
             {offers.map((offer, index) => (
               <div className="ledger-row" key={offer.title}>
@@ -57,22 +59,18 @@ export default function Hero() {
                 </div>
               </div>
             ))}
-            <div className="ledger-foot">
-              <span>Based in Calamba City, PH</span>
-              <span>FiLDEV</span>
-            </div>
           </aside>
         </div>
       </div>
 
-      <div className="marquee" aria-label="Tools and platforms I work with">
-        <div className="marquee-track">
-          <div className="marquee-group">
-            {tools.map((tool) => <span key={tool}>{tool}</span>)}
-          </div>
-          <div className="marquee-group" aria-hidden="true">
-            {tools.map((tool) => <span key={`${tool}-copy`}>{tool}</span>)}
-          </div>
+      <div className="marquee">
+        <div className="wrap marquee-row" aria-label="Tools and platforms I work with">
+          {tools.map((tool, index) => (
+            <span key={tool}>
+              {tool}
+              {index < tools.length - 1 && <span aria-hidden="true"> ·</span>}
+            </span>
+          ))}
         </div>
       </div>
     </section>

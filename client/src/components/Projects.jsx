@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import HScroll from "./HScroll";
 import vantageScreenshot from "../assets/Vantage/ScreenShot Tool -20260925173620.png";
 import vantageScreenshotTwo from "../assets/Vantage/ScreenShot Tool -20260925173650.png";
 import vantageScreenshotThree from "../assets/Vantage/ScreenShot Tool -20260925173701.png";
@@ -14,9 +13,9 @@ import ubmaProject from "../assets/UBMA/UBMA_PROJECT.png";
 const caseStudies = [
   {
     number: "01",
-    category: "systems",
     name: "Hospitality operations platform",
     label: "Multi-location hospitality group · Client name withheld",
+    summary: "An operations platform combining Square API connections and AI-assisted workflows for a multi-location hospitality group.",
     problem: "Stock counts, invoice checks, and cash-register audits happened separately across several locations, which made them hard to keep consistent and easy to lose track of.",
     built: "A centralized operations app for daily stock counts, invoice auditing, and cash-register audits across all locations, with a Square API integration and AI-assisted workflows for routine tasks, store inquiries, and admin work.",
     tools: ["Base44", "Square API", "AI workflows", "Kajabi", "Squarespace"],
@@ -26,9 +25,9 @@ const caseStudies = [
   },
   {
     number: "02",
-    category: "automation",
     name: "Daily Stock Flow",
     label: "Inventory and sales tracking · NDA",
+    summary: "Inventory and sales tracking with real-time stock visibility and discrepancy alerts.",
     problem: "Multi-store retail teams needed a reliable, up-to-date view of inventory and sales without relying on manual tracking.",
     built: "A real-time inventory tracking system connected to Square, with discrepancy alerts and workflow automation.",
     tools: ["Square API", "Real-time inventory", "Discrepancy alerts"],
@@ -38,9 +37,9 @@ const caseStudies = [
   },
   {
     number: "03",
-    category: "systems",
     name: "Vantage",
     label: "Financial management app",
+    summary: "A financial management app using Base44 and AI-assisted workflows.",
     problem: "Tracking personal or business money flow across spreadsheets and notes is scattered, and repetitive data entry is slow.",
     built: "An end-to-end financial management and invoicing web application built on Base44, with structured data categorization, organized views, and automated workflows for repetitive data entry.",
     tools: ["Base44", "AI workflows"],
@@ -54,9 +53,9 @@ const caseStudies = [
   },
   {
     number: "04",
-    category: "web",
     name: "The Critic",
     label: "Web project",
+    summary: "A responsive web project built with React and CSS.",
     problem: "Readers needed a clear, guided way to explore a content-rich publication across devices.",
     built: "A content-rich web application with structured editorial content, responsive layouts, and a guided reader experience.",
     tools: ["React", "CSS", "Responsive design"],
@@ -70,9 +69,9 @@ const caseStudies = [
   },
   {
     number: "05",
-    category: "automation",
     name: "Pro-VA & workflow automations",
     label: "Virtual assistant platform · Workflow automation",
+    summary: "A virtual assistant platform with connected calendar, email, and CRM workflows.",
     problem: "Bookings, email notifications, and CRM records needed to stay in sync without repeated manual updates.",
     built: "Custom automation pipelines connecting calendar bookings to email notifications and CRM records, paired with a responsive service platform.",
     tools: ["Calendar integrations", "Email workflows", "CRM", "Webhooks"],
@@ -86,9 +85,9 @@ const caseStudies = [
   },
   {
     number: "06",
-    category: "web",
     name: "UBMA.org",
     label: "Website and social media management",
+    summary: "Website updates and social media management for a UK-based client.",
     problem: "A UK-based organization needed its website kept accurate and current, and its social media run consistently, without a dedicated in-house person.",
     built: "Ongoing website management and end-to-end social media handling: content updates, planning, scheduling, and publishing, plus remote admin support for the organization's online presence.",
     tools: ["Website CMS", "Canva", "Google Workspace", "Social media scheduling"],
@@ -98,17 +97,9 @@ const caseStudies = [
   },
 ];
 
-const projectFilters = [
-  { value: "all", label: "All work" },
-  { value: "systems", label: "Systems & apps" },
-  { value: "automation", label: "Automations" },
-  { value: "web", label: "Web platforms" },
-];
-
 export default function Projects() {
   const [viewer, setViewer] = useState(null);
   const [selectedStudy, setSelectedStudy] = useState(null);
-  const [activeFilter, setActiveFilter] = useState("all");
   const closeButtonRef = useRef(null);
   const lastTriggerRef = useRef(null);
   const detailCloseRef = useRef(null);
@@ -174,75 +165,51 @@ export default function Projects() {
     setSelectedStudy(study);
   };
 
-  const visibleStudies = caseStudies.filter((study) => activeFilter === "all" || study.category === activeFilter);
-
   return (
-    <section className="section" id="projects" aria-labelledby="projects-title">
+    <section className="section section-alt" id="projects" aria-labelledby="projects-title">
       <div className="wrap">
         <div className="sec-head">
-          <div className="sec-index">
-            <b>02</b>
-            Selected work
-          </div>
-          <div>
-            <h2 id="projects-title">
-              Real work. Thoughtful systems. <em>Better</em> flow.
-            </h2>
-            <p className="lede">
-              Scroll through case studies across operations, finance, inventory, automation, and web platforms.
-            </p>
-          </div>
-        </div>
-
-        <div className="filters" role="group" aria-label="Filter case studies">
-          {projectFilters.map((filter) => (
-            <button
-              type="button"
-              className="chip"
-              aria-pressed={activeFilter === filter.value}
-              key={filter.value}
-              onClick={() => setActiveFilter(filter.value)}
-            >
-              {filter.label}
-            </button>
-          ))}
+          <p className="eyebrow">02 · Selected work</p>
+          <h2 id="projects-title">
+            Real work. <em>Thoughtful systems.</em>
+          </h2>
+          <p className="lede">A selection across operations, finance, inventory, automation, and web platforms.</p>
         </div>
 
         <p className="nda-note">
-          <span aria-hidden="true">◈ </span>
-          Some enterprise work is covered by NDA. Private client screens and source code are not shared; summaries
-          protect confidential details.
+          Some enterprise work is covered by NDA. Private client screens and source code stay private; these
+          summaries respect those agreements.
         </p>
 
-        <HScroll label="Case studies">
-          {visibleStudies.map((study) => (
-            <article className="proj-card" data-card key={study.number} role="listitem">
-              <button
-                type="button"
-                className="proj-card-media"
-                onClick={(event) => openStudy(study, event.currentTarget)}
-                aria-label={`Read case study: ${study.name}`}
-              >
-                {study.images?.length ? (
-                  <img src={study.images[0].src} alt="" loading="lazy" decoding="async" />
-                ) : (
-                  <span className="no-media-chip">{study.nda ? "NDA · No media" : "No media"}</span>
-                )}
-              </button>
-              <div className="proj-card-body">
-                <span className="case-no">Case {study.number}</span>
-                <h3>{study.name}</h3>
-                <p className="case-label">{study.label}</p>
-                <div className="tags">
-                  {study.tools.slice(0, 3).map((tool) => <span key={tool}>{tool}</span>)}
-                </div>
-                <button type="button" className="text-link" onClick={(event) => openStudy(study, event.currentTarget)}>
-                  Read case study <span aria-hidden="true">↗</span>
-                </button>
+        <div className="case-grid">
+          {caseStudies.map((study) => (
+            <div
+              className="case-card"
+              key={study.number}
+              role="button"
+              tabIndex={0}
+              onClick={(event) => openStudy(study, event.currentTarget)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  openStudy(study, event.currentTarget);
+                }
+              }}
+            >
+              <div className="case-card-top">
+                <span>Case {study.number}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
               </div>
-            </article>
+              <p className="case-label">{study.label}</p>
+              <h3>{study.name}</h3>
+              <p>{study.summary}</p>
+              {study.nda && <span className="case-nda">NDA</span>}
+              <div className="tags">
+                {study.tools.slice(0, 3).map((tool) => <span key={tool}>{tool}</span>)}
+              </div>
+            </div>
           ))}
-        </HScroll>
+        </div>
       </div>
 
       {selectedStudy && (
@@ -252,7 +219,7 @@ export default function Projects() {
         >
           <section className="dialog" role="dialog" aria-modal="true" aria-labelledby="case-study-dialog-title">
             <div className="dialog-top">
-              <span className="case-label" style={{ marginTop: 0 }}>{selectedStudy.label}</span>
+              <span className="case-label">{selectedStudy.label}</span>
               <button
                 ref={detailCloseRef}
                 type="button"
@@ -260,7 +227,7 @@ export default function Projects() {
                 onClick={() => setSelectedStudy(null)}
                 aria-label="Close case study"
               >
-                <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>×</span>
+                <span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1 }}>×</span>
               </button>
             </div>
             <h2 id="case-study-dialog-title">{selectedStudy.name}</h2>
@@ -276,7 +243,7 @@ export default function Projects() {
                 <img src={selectedStudy.images[0].src} alt={selectedStudy.images[0].alt} loading="lazy" />
               </button>
             ) : (
-              <div className="no-media" role="img" aria-label={selectedStudy.mediaLabel} style={{ marginTop: 20 }}>
+              <div className="no-media" role="img" aria-label={selectedStudy.mediaLabel}>
                 <span>{selectedStudy.mediaLabel}</span>
               </div>
             )}
@@ -297,14 +264,14 @@ export default function Projects() {
               </div>
             )}
 
-            <dl className="case-dl">
+            <dl className="dialog-dl">
               <div><dt>Problem</dt><dd>{selectedStudy.problem}</dd></div>
               <div><dt>Solution</dt><dd>{selectedStudy.built}</dd></div>
               <div><dt>Impact</dt><dd>{selectedStudy.result}</dd></div>
               <div><dt>Tools & platforms</dt><dd className="tags">{selectedStudy.tools.map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
             </dl>
             {selectedStudy.link && (
-              <div className="case-actions">
+              <div className="dialog-actions">
                 <a className="btn btn-primary" href={selectedStudy.link} target="_blank" rel="noopener noreferrer">
                   View live project <span aria-hidden="true">↗</span>
                 </a>
@@ -330,7 +297,7 @@ export default function Projects() {
                 onClick={() => setViewer(null)}
                 aria-label="Close image viewer"
               >
-                <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>×</span>
+                <span aria-hidden="true" style={{ fontSize: 20, lineHeight: 1 }}>×</span>
               </button>
             </div>
             <img src={viewer.images[viewer.index].src} alt={viewer.images[viewer.index].alt} />
