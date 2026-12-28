@@ -1,6 +1,4 @@
-﻿import "./Services.css";
-
-const services = [
+﻿const services = [
   {
     number: "01",
     title: "Custom business systems & web apps",
@@ -26,23 +24,34 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="portfolio-section services-section" id="services" aria-labelledby="services-title">
-      <div className="section-inner">
-        <div className="section-heading">
-          <p className="section-kicker">Services</p>
-          <h2 id="services-title">Less busywork. Better business systems.</h2>
-          <p className="section-lede">Practical software and connected workflows, designed around the bottlenecks your team feels every day.</p>
+    <section className="section" id="services" aria-labelledby="services-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <div className="sec-index">
+            <b>01</b>
+            Services
+          </div>
+          <div>
+            <h2 id="services-title">
+              Less busywork. <em>Better</em> business systems.
+            </h2>
+            <p className="lede">
+              Practical software and connected workflows, designed around the bottlenecks your team feels every day.
+            </p>
+          </div>
         </div>
-        <div className="service-list">
+
+        <div className="svc-list">
           {services.map((service) => (
-            <article className="service-row" id={service.number === "02" ? "automations" : undefined} key={service.number}>
-              <div className="service-card-top">
-                <span className="service-number">{service.number}</span>
-                <span className="service-arrow" aria-hidden="true">↗</span>
-              </div>
+            <article
+              className="svc"
+              id={service.number === "02" ? "automations" : undefined}
+              key={service.number}
+            >
+              <span className="svc-num">{service.number}</span>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <span className="service-stack">{service.stack}</span>
+              <span className="svc-stack">{service.stack}</span>
             </article>
           ))}
         </div>

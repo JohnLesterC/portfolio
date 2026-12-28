@@ -1,5 +1,4 @@
 ﻿import { useState } from "react";
-import "./Experience.css";
 import seoSearchPerformance from "../assets/Australian-Client/seo-search-performance.png";
 import seoRankingPerformance from "../assets/Australian-Client/seo-ranking-performance.png";
 
@@ -10,7 +9,6 @@ const experiences = [
     company: "Confidential US Child Center",
     role: "Full-Time IT Developer",
     period: "Oct 2026 – Present",
-    statusBadge: "Oct 2026 – Present",
     codeFilename: "child-center-ops.ts",
     codeSnippet: `const currentRole = {
   employer:  "Confidential US Child Center",
@@ -22,7 +20,6 @@ const experiences = [
       "Developing automation to support the child center's day-to-day operations",
     ],
     tags: ["IT Development", "Operations Automation", "Child Care"],
-    roleTypeQuote: ["Full-time", "IT Developer"],
   },
   {
     id: "australian-client",
@@ -30,7 +27,6 @@ const experiences = [
     company: "Australian Hospitality/Food Retail Client",
     role: "Freelance Web Developer & VA",
     period: "July 2026 – Present",
-    statusBadge: "July 2026 – Present",
     codeFilename: "freelance-va.ts",
     codeSnippet: `const clientEngagement = {
   client:    "Australian Hospitality/Food Retail Client",
@@ -76,7 +72,6 @@ const experiences = [
       "Workflow Automation",
       "Remote Collaboration",
     ],
-    roleTypeQuote: ["Freelance", "Web Dev & VA"],
   },
   {
     id: "ubma",
@@ -84,7 +79,6 @@ const experiences = [
     company: "UBMA.org (UK-Based Client)",
     role: "Virtual Assistant & Web Specialist",
     period: "June 2026 – Present",
-    statusBadge: "June 2026 – Present",
     codeFilename: "ubma-va.ts",
     codeSnippet: `const ubmaEngagement = {
   client:       "UBMA.org (UK-Based Client)",
@@ -107,7 +101,6 @@ const experiences = [
       "Administrative Support",
       "Remote Coordination",
     ],
-    roleTypeQuote: ["International", "Virtual Assistant"],
   },
   {
     id: "fildev",
@@ -115,7 +108,6 @@ const experiences = [
     company: "Fildev Cloud Business and Software",
     role: "Software Engineering Intern",
     period: "Dec 2025 – Apr 2026",
-    statusBadge: "Dec 2025 – Apr 2026",
     codeFilename: "fildev-internship.ts",
     codeSnippet: `const fildevInternship = {
   company:   "Fildev Cloud Business and Software",
@@ -141,7 +133,6 @@ const experiences = [
       "SEO Backlinks",
       "Bug Validation",
     ],
-    roleTypeQuote: ["Software Eng.", "Internship"],
   },
 ];
 
@@ -150,107 +141,90 @@ export default function Experience() {
   const activeExp = experiences.find((e) => e.id === activeExpId);
 
   return (
-    <section className="section section-alt" id="experience">
-      <div className="container">
-        <div className="experience-header">
-          <span className="section-pill">// career</span>
-          <h2 className="bento-section-title">Experience</h2>
-        </div>
-        
-        <div className="exp-tabs">
-          {experiences.map((exp) => (
-            <button
-              key={exp.id}
-              className={`exp-tab ${activeExpId === exp.id ? "active" : ""}`}
-              onClick={() => setActiveExpId(exp.id)}
-            >
-              {exp.tabLabel}
-            </button>
-          ))}
+    <section className="section" id="experience" aria-labelledby="experience-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <div className="sec-index">
+            <b>05</b>
+            Experience
+          </div>
+          <div>
+            <h2 id="experience-title">
+              Where the <em>work</em> happened.
+            </h2>
+          </div>
         </div>
 
-        <div className="experience-bento">
-          <div className="bento-tile exp-main-tile">
-            <div className="exp-accent-bar" />
-            <div className="exp-content">
-              <div className="exp-top">
-                <div>
-                  <h3 className="exp-company">{activeExp.company}</h3>
-                  <p className="exp-role">{activeExp.role}</p>
-                </div>
-                <span className="exp-status-badge">{activeExp.statusBadge}</span>
-              </div>
-              <div className="code-window exp-code">
-                <div className="code-window-bar">
-                  <span className="win-dot red" />
-                  <span className="win-dot yellow" />
-                  <span className="win-dot green" />
-                  <span className="win-filename">{activeExp.codeFilename}</span>
-                </div>
-                <pre className="code-body">
-                  <code>{activeExp.codeSnippet}</code>
-                </pre>
-              </div>
-              <ul className="exp-highlights">
-                {activeExp.highlights.map((h, i) => (
-                  <li key={i}>
-                    <span className="highlight-arrow">&#8594;</span>
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-              {activeExp.seoProof && (
-                <div className="exp-seo-proof">
-                  <div className="exp-seo-heading">
-                    <p className="tile-eyebrow">{activeExp.seoProof.eyebrow}</p>
-                    <p>{activeExp.seoProof.summary}</p>
-                  </div>
-                  <div className="exp-seo-metrics">
-                    {activeExp.seoProof.metrics.map((metric) => (
-                      <div className="exp-seo-metric" key={metric.label}>
-                        <strong>{metric.value}</strong>
-                        <span>{metric.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="exp-seo-evidence">
-                    {activeExp.seoProof.images.map((image) => (
-                      <a
-                        key={image.src}
-                        href={image.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open larger view: ${image.alt}`}
-                      >
-                        <img src={image.src} alt={image.alt} loading="lazy" />
-                        <span>View evidence ↗</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+        <div className="exp-layout">
+          <div className="exp-tabs" role="group" aria-label="Choose a role">
+            {experiences.map((exp) => (
+              <button
+                type="button"
+                key={exp.id}
+                className="exp-tab"
+                aria-pressed={activeExpId === exp.id}
+                onClick={() => setActiveExpId(exp.id)}
+              >
+                {exp.tabLabel}
+              </button>
+            ))}
           </div>
-          <div className="exp-side-col">
-            <div className="bento-tile exp-side-tile">
-              <p className="tile-eyebrow">Focus Areas</p>
-              <div className="exp-tags">
-                {activeExp.tags.map((t) => (
-                  <span key={t} className="exp-tag">
-                    {t}
-                  </span>
-                ))}
+
+          <article className="exp-panel" aria-live="polite">
+            <header className="exp-head">
+              <div>
+                <h3 className="exp-company">{activeExp.company}</h3>
+                <p className="exp-role">{activeExp.role}</p>
               </div>
+              <span className="exp-period">{activeExp.period}</span>
+            </header>
+
+            <div className="spec">
+              <div className="spec-bar">{activeExp.codeFilename}</div>
+              <pre>
+                <code>{activeExp.codeSnippet}</code>
+              </pre>
             </div>
-            <div className="bento-tile exp-side-tile exp-side-quote">
-              <p className="exp-quote-label">// role type</p>
-              <p className="exp-quote-text">
-                {activeExp.roleTypeQuote[0]}
-                <br />
-                {activeExp.roleTypeQuote[1]}
-              </p>
+
+            <ul className="exp-highlights">
+              {activeExp.highlights.map((highlight) => (
+                <li key={highlight}>
+                  <span className="arrow" aria-hidden="true">→</span>
+                  <span>{highlight}</span>
+                </li>
+              ))}
+            </ul>
+
+            {activeExp.seoProof && (
+              <div className="seo">
+                <p className="sub-head">{activeExp.seoProof.eyebrow}</p>
+                <p className="lede" style={{ fontSize: 16 }}>{activeExp.seoProof.summary}</p>
+                <div className="seo-metrics">
+                  {activeExp.seoProof.metrics.map((metric) => (
+                    <div className="seo-metric" key={metric.label}>
+                      <strong>{metric.value}</strong>
+                      <span>{metric.label}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="seo-evidence">
+                  {activeExp.seoProof.images.map((image) => (
+                    <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open larger view: ${image.alt}`}>
+                      <img src={image.src} alt={image.alt} loading="lazy" />
+                      <span>View evidence ↗</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <p className="sub-head" style={{ marginTop: 32 }}>Focus areas</p>
+            <div className="tags">
+              {activeExp.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>

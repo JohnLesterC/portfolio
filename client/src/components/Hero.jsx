@@ -1,50 +1,79 @@
-import "./Hero.css";
+const offers = [
+  {
+    title: "Inventory & operations systems",
+    copy: "Stock counts, audits and dashboards that replace spreadsheets.",
+  },
+  {
+    title: "Booking & email automations",
+    copy: "Bookings, follow-ups and CRM records that stay in sync on their own.",
+  },
+  {
+    title: "Business websites & SEO",
+    copy: "Fast, well-structured sites on the platform your team already uses.",
+  },
+];
+
+const tools = ["Square API", "Kajabi", "Squarespace", "Wix Studio", "WordPress", "MERN", "Zapier", "n8n", "Make", "Webhooks"];
 
 export default function Hero() {
   return (
-    <section className="hero-section" id="hero">
-      <div className="hero-layout">
-        <div className="hero-main-content">
-          <div className="hero-eyebrow hero-availability">
-            <span className="status-dot" />
-            <span>Available for new projects &amp; contracts</span>
-          </div>
-          <p className="hero-role">AI-Assisted Full-Stack Developer <span>·</span> Automation Specialist</p>
-
-          <h1 className="hero-headline">
-            Custom business systems that <span className="cyan-text">eliminate manual work.</span>
-          </h1>
-
-          <p className="hero-subtitle">
-            I design and build full-stack web applications, internal inventory
-            and finance tools, and end-to-end workflow automations for growing
-            businesses in Australia, the UK, and worldwide.
-          </p>
-
-          <div className="hero-ctas">
-            <a href="#projects" className="button button-primary">
-              Explore case studies <span aria-hidden="true">↓</span>
-            </a>
-            <a href="#contact" className="button button-secondary">
-              Get in touch <span aria-hidden="true">↗</span>
-            </a>
+    <section className="hero" id="hero">
+      <div className="wrap">
+        <div className="hero-grid">
+          <div>
+            <p className="eyebrow">
+              <span className="status-dot" aria-hidden="true" />
+              Available for new projects &amp; contracts
+            </p>
+            <h1>
+              Systems that take the <em>busywork</em> off your team.
+            </h1>
+            <p className="lede">
+              I'm John Lester, an AI-assisted full-stack developer. I build web apps,
+              inventory and finance tools, and workflow automations for growing
+              businesses in Australia, the UK and worldwide.
+            </p>
+            <div className="hero-cta">
+              <a href="#projects" className="btn btn-primary">
+                See the case studies <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#contact" className="btn">
+                Get in touch <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
 
-          <div className="hero-proof-row" aria-label="Professional highlights">
-            <span>Remote partner for teams in 🇦🇺 Australia &amp; 🇬🇧 United Kingdom</span>
-            <span>AI-assisted full-stack</span>
-            <span>End-to-end delivery</span>
+          <aside className="ledger" aria-label="What I build">
+            <div className="ledger-head">
+              <span>What I build</span>
+              <span>Remote · AU / UK hours</span>
+            </div>
+            {offers.map((offer, index) => (
+              <div className="ledger-row" key={offer.title}>
+                <span className="n">0{index + 1}</span>
+                <div>
+                  <h3>{offer.title}</h3>
+                  <p>{offer.copy}</p>
+                </div>
+              </div>
+            ))}
+            <div className="ledger-foot">
+              <span>Based in Calamba City, PH</span>
+              <span>FiLDEV</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div className="marquee" aria-label="Tools and platforms I work with">
+        <div className="marquee-track">
+          <div className="marquee-group">
+            {tools.map((tool) => <span key={tool}>{tool}</span>)}
+          </div>
+          <div className="marquee-group" aria-hidden="true">
+            {tools.map((tool) => <span key={`${tool}-copy`}>{tool}</span>)}
           </div>
         </div>
-
-        <aside className="hero-profile-wrap" aria-label="Remote availability">
-          <div className="hero-profile-card">
-            <span className="hero-profile-label">REMOTE DEVELOPMENT PARTNER</span>
-            <strong>Ideas into systems.<br />Busywork into workflows.</strong>
-            <span>FiLDEV · Calamba City, Philippines</span>
-            <span className="hero-profile-status"><i /> Remote worldwide · AU/UK hours</span>
-          </div>
-        </aside>
       </div>
     </section>
   );

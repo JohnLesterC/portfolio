@@ -8,16 +8,16 @@
   <!-- Apply the saved theme before first paint to avoid a dark flash for light-mode visitors -->
   <script>
     try {
-      document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
+      document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "light");
     } catch (e) {
-      document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.setAttribute("data-theme", "light");
     }
   </script>
 
-  <!-- Fonts: preconnect, then load the two families the site uses (Inter, JetBrains Mono) -->
+  <!-- Fonts: preconnect, then load the families the site uses (Instrument Serif/Sans, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags & SEO -->
@@ -31,7 +31,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow" />
   <link rel="canonical" href="https://johnlesterc.github.io/portfolio/" />
-  <meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#f2ece0" />
   <meta name="color-scheme" content="dark light" />
 
   <!-- Open Graph / Facebook / LinkedIn / Discord -->

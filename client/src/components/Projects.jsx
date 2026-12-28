@@ -107,22 +107,16 @@ const projectFilters = [
 function ProjectMedia({ study, onOpen }) {
   if (study.images?.length) {
     return (
-      <div className={`case-study-gallery ${study.images.length === 1 ? "single" : ""}`}>
+      <div className={`gallery ${study.images.length === 1 ? "single" : ""}`}>
         {study.images.slice(0, 3).map((image, index) => (
           <button
             type="button"
-            className={index === 0 ? "case-study-image-button featured" : "case-study-image-button"}
+            className="thumb"
             key={image.src}
             onClick={(event) => onOpen(study.images, index, event.currentTarget)}
             aria-label={`View larger image: ${image.alt}`}
           >
-            <img
-            className={index === 0 ? "case-study-image featured" : "case-study-image"}
-            src={image.src}
-            alt={image.alt}
-            loading="lazy"
-            decoding="async"
-            />
+            <img src={image.src} alt="" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -130,7 +124,7 @@ function ProjectMedia({ study, onOpen }) {
   }
 
   return (
-    <div className="case-study-placeholder" role="img" aria-label={study.mediaLabel}>
+    <div className="no-media" role="img" aria-label={study.mediaLabel}>
       <span>{study.mediaLabel}</span>
     </div>
   );
@@ -159,10 +153,7 @@ export default function Projects() {
       if (event.key === "Escape") {
         setViewer(null);
       } else if (event.key === "ArrowRight") {
-        setViewer((current) => ({
-          ...current,
-          index: (current.index + 1) % current.images.length,
-        }));
+        setViewer((current) => ({ ...current, index: (current.index + 1) % current.images.length }));
       } else if (event.key === "ArrowLeft") {
         setViewer((current) => ({
           ...current,
@@ -202,23 +193,32 @@ export default function Projects() {
     lastTriggerRef.current = trigger;
     setViewer({ images, index });
   };
+
   const visibleStudies = caseStudies.filter((study) => activeFilter === "all" || study.category === activeFilter);
 
   return (
-    <section className="portfolio-section case-studies-section" id="projects" aria-labelledby="projects-title">
-      <div className="section-inner">
-        <div className="section-heading case-studies-heading">
-          <div>
-            <p className="section-kicker">Selected work</p>
-            <h2 id="projects-title">Real work. Thoughtful systems. Better flow.</h2>
+    <section className="section" id="projects" aria-labelledby="projects-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <div className="sec-index">
+            <b>02</b>
+            Selected work
           </div>
-          <p>Case studies across operations, finance, inventory, workflow automation, and web platforms.</p>
+          <div>
+            <h2 id="projects-title">
+              Real work. Thoughtful systems. <em>Better</em> flow.
+            </h2>
+            <p className="lede">
+              Case studies across operations, finance, inventory, workflow automation, and web platforms.
+            </p>
+          </div>
         </div>
-        <div className="project-filters" role="group" aria-label="Filter case studies">
+
+        <div className="filters" role="group" aria-label="Filter case studies">
           {projectFilters.map((filter) => (
             <button
               type="button"
-              className={activeFilter === filter.value ? "active" : ""}
+              className="chip"
               aria-pressed={activeFilter === filter.value}
               key={filter.value}
               onClick={() => setActiveFilter(filter.value)}
@@ -227,23 +227,26 @@ export default function Projects() {
             </button>
           ))}
         </div>
-        <p className="nda-note"><span aria-hidden="true">◈</span> Some enterprise work is covered by NDA. Private client screens and source code are not shared; summaries protect confidential details.</p>
-        <div className="case-study-list">
+
+        <p className="nda-note">
+          <span aria-hidden="true">◈ </span>
+          Some enterprise work is covered by NDA. Private client screens and source code are not shared; summaries
+          protect confidential details.
+        </p>
+
+        <div className="cases">
           {visibleStudies.map((study) => (
-            <article className="case-study" key={study.number}>
-              <div className="case-study-media">
+            <article className="case" key={study.number}>
+              <div>
                 <ProjectMedia study={study} onOpen={openViewer} />
               </div>
-              <div className="case-study-content">
-                <div className="case-study-heading">
-                  <span className="case-study-number">{study.number}</span>
-                  <div>
-                    <h3>{study.name}</h3>
-                    <p>{study.label}</p>
-                  </div>
-                </div>
-                {study.nda && <span className="case-study-nda">NDA · Client details withheld</span>}
-                <dl className="case-study-details">
+              <div>
+                <span className="case-no">Case {study.number}</span>
+                <h3 className="case-title" style={{ marginTop: 10 }}>{study.name}</h3>
+                <p className="case-label">{study.label}</p>
+                {study.nda && <span className="case-nda">NDA · Client details withheld</span>}
+
+                <dl className="case-dl">
                   <div>
                     <dt>Problem</dt>
                     <dd>{study.problem}</dd>
@@ -254,7 +257,7 @@ export default function Projects() {
                   </div>
                   <div>
                     <dt>Tools</dt>
-                    <dd className="case-study-tools">
+                    <dd className="tags">
                       {study.tools.map((tool) => <span key={tool}>{tool}</span>)}
                     </dd>
                   </div>
@@ -263,62 +266,102 @@ export default function Projects() {
                     <dd>{study.result}</dd>
                   </div>
                 </dl>
-                {study.link && (
-                  <a className="text-link" href={study.link} target="_blank" rel="noopener noreferrer">
-                    Open live demo <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-                <button
-                  className="case-study-detail-button"
-                  type="button"
-                  onClick={(event) => {
-                    detailTriggerRef.current = event.currentTarget;
-                    setSelectedStudy(study);
-                  }}
-                >
-                  Read case study <span aria-hidden="true">↗</span>
-                </button>
+
+                <div className="case-actions">
+                  <button
+                    className="text-link"
+                    type="button"
+                    onClick={(event) => {
+                      detailTriggerRef.current = event.currentTarget;
+                      setSelectedStudy(study);
+                    }}
+                  >
+                    Read case study <span aria-hidden="true">↗</span>
+                  </button>
+                  {study.link && (
+                    <a className="text-link" href={study.link} target="_blank" rel="noopener noreferrer">
+                      Open live demo <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}
         </div>
       </div>
+
       {selectedStudy && (
-        <div className="case-study-dialog-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setSelectedStudy(null)}>
-          <section className="case-study-dialog" role="dialog" aria-modal="true" aria-labelledby="case-study-dialog-title">
-            <div className="case-study-dialog-top">
-              <span className="case-study-dialog-label">{selectedStudy.label}</span>
-              <button ref={detailCloseRef} type="button" className="image-viewer-close" onClick={() => setSelectedStudy(null)} aria-label="Close case study">×</button>
+        <div
+          className="overlay"
+          onMouseDown={(event) => event.target === event.currentTarget && setSelectedStudy(null)}
+        >
+          <section className="dialog" role="dialog" aria-modal="true" aria-labelledby="case-study-dialog-title">
+            <div className="dialog-top">
+              <span className="case-label" style={{ marginTop: 0 }}>{selectedStudy.label}</span>
+              <button
+                ref={detailCloseRef}
+                type="button"
+                className="icon-btn"
+                onClick={() => setSelectedStudy(null)}
+                aria-label="Close case study"
+              >
+                <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>×</span>
+              </button>
             </div>
             <h2 id="case-study-dialog-title">{selectedStudy.name}</h2>
-            {selectedStudy.nda && <span className="case-study-nda">NDA · Client details withheld</span>}
-            <dl className="case-study-details case-study-dialog-details">
+            {selectedStudy.nda && <span className="case-nda">NDA · Client details withheld</span>}
+            <dl className="case-dl">
               <div><dt>Problem</dt><dd>{selectedStudy.problem}</dd></div>
               <div><dt>Solution</dt><dd>{selectedStudy.built}</dd></div>
               <div><dt>Impact</dt><dd>{selectedStudy.result}</dd></div>
-              <div><dt>Tools & platforms</dt><dd className="case-study-tools">{selectedStudy.tools.map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
+              <div><dt>Tools & platforms</dt><dd className="tags">{selectedStudy.tools.map((tool) => <span key={tool}>{tool}</span>)}</dd></div>
             </dl>
-            {selectedStudy.link && <a className="button button-primary" href={selectedStudy.link} target="_blank" rel="noopener noreferrer">View live project ↗</a>}
+            {selectedStudy.link && (
+              <div className="case-actions">
+                <a className="btn btn-primary" href={selectedStudy.link} target="_blank" rel="noopener noreferrer">
+                  View live project <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            )}
           </section>
         </div>
       )}
+
       {viewer && (
-        <div className="image-viewer" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setViewer(null)}>
-          <div className="image-viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="image-viewer-title">
-            <div className="image-viewer-toolbar">
+        <div
+          className="overlay"
+          role="presentation"
+          onMouseDown={(event) => event.target === event.currentTarget && setViewer(null)}
+        >
+          <div className="dialog viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="image-viewer-title">
+            <div className="viewer-bar">
               <p id="image-viewer-title">Project image {viewer.index + 1} of {viewer.images.length}</p>
-              <button ref={closeButtonRef} className="image-viewer-close" type="button" onClick={() => setViewer(null)} aria-label="Close image viewer">
-                <span aria-hidden="true">&times;</span>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                className="icon-btn"
+                onClick={() => setViewer(null)}
+                aria-label="Close image viewer"
+              >
+                <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>×</span>
               </button>
             </div>
-            <img className="image-viewer-image" src={viewer.images[viewer.index].src} alt={viewer.images[viewer.index].alt} />
+            <img src={viewer.images[viewer.index].src} alt={viewer.images[viewer.index].alt} />
             {viewer.images.length > 1 && (
-              <div className="image-viewer-controls">
-                <button type="button" onClick={() => setViewer((current) => ({ ...current, index: (current.index - 1 + current.images.length) % current.images.length }))}>
-                  Previous
+              <div className="viewer-controls">
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setViewer((current) => ({ ...current, index: (current.index - 1 + current.images.length) % current.images.length }))}
+                >
+                  ← Previous
                 </button>
-                <button type="button" onClick={() => setViewer((current) => ({ ...current, index: (current.index + 1) % current.images.length }))}>
-                  Next
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setViewer((current) => ({ ...current, index: (current.index + 1) % current.images.length }))}
+                >
+                  Next →
                 </button>
               </div>
             )}

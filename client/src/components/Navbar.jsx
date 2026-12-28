@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import "./Navbar.css";
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -9,67 +8,74 @@ const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
+const CALENDLY = "https://calendly.com/johnlestercamit/let-s-meet";
+
 export default function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNavClick = () => setMenuOpen(false);
+  const closeMenu = () => setMenuOpen(false);
+  const nextTheme = theme === "dark" ? "light" : "dark";
 
   return (
-    <nav className={`navbar ${scrolled ? "scrolled" : ""}`} aria-label="Primary navigation" onKeyDown={(event) => event.key === "Escape" && setMenuOpen(false)}>
-      <div className="nav-container">
-        <a href="#hero" className="nav-logo" aria-label="John Lester Camit, home">
-          <span className="nav-monogram">JL</span>
-          <span className="nav-name">John Lester Camit</span>
-          <span className="nav-availability"><i /> Available</span>
+    <header
+      className={`nav ${scrolled ? "scrolled" : ""}`}
+      onKeyDown={(event) => event.key === "Escape" && closeMenu()}
+    >
+      <nav className="wrap nav-inner" aria-label="Primary navigation">
+        <a href="#hero" className="brand" aria-label="John Lester Camit, home">
+          <span className="brand-mark" aria-hidden="true">JL</span>
+          <span className="brand-name">John Lester Camit</span>
         </a>
-        <div className="nav-right">
+
+        <ul id="primary-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} onClick={closeMenu}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li className="nav-mobile-only">
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+              Book an intro call <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+
+        <div className="nav-actions">
+          <a className="btn btn-sm nav-desktop-only" href={CALENDLY} target="_blank" rel="noopener noreferrer">
+            Book an intro call <span aria-hidden="true">↗</span>
+          </a>
           <button
-            className="theme-toggle"
+            type="button"
+            className="icon-btn"
             onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            title={
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-            }
+            aria-label={`Switch to ${nextTheme} mode`}
+            title={`Switch to ${nextTheme} mode`}
           >
             {theme === "dark" ? (
-              /* Sun icon */
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
             ) : (
-              /* Moon icon */
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
           </button>
           <button
-            className={`hamburger ${menuOpen ? "open" : ""}`}
-            onClick={() => setMenuOpen(!menuOpen)}
+            type="button"
+            className={`icon-btn menu-btn ${menuOpen ? "open" : ""}`}
+            onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
@@ -79,24 +85,7 @@ export default function Navbar({ theme, toggleTheme }) {
             <span />
           </button>
         </div>
-        <ul id="primary-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={handleNavClick}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-          <li className="nav-mobile-cta">
-            <a href="https://calendly.com/johnlestercamit/let-s-meet" target="_blank" rel="noopener noreferrer" onClick={handleNavClick}>
-              Book an intro call <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ul>
-        <a className="nav-cta" href="https://calendly.com/johnlestercamit/let-s-meet" target="_blank" rel="noopener noreferrer">
-          Book an intro call <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
