@@ -4,6 +4,14 @@ import seoRankingPerformance from "../assets/Australian-Client/seo-ranking-perfo
 
 const experiences = [
   {
+    id: "holistic-seo",
+    period: "Dec 2026 – Present",
+    label: "Holistic SEO · Digital Marketing Agency",
+    role: "Web Developer",
+    summary: "Building and maintaining WordPress websites for the agency's clients, implementing technical SEO fixes and content optimization and design to support search performance.",
+    tags: ["WordPress", "Technical SEO", "Content Optimization", "Design"],
+  },
+  {
     id: "us-child-center",
     period: "Oct 2026 – Present",
     label: "Confidential US Child Center",
